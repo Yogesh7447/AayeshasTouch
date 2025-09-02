@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover premium beauty services, luxury products, and exclusive membership plans at Aayesha's Touch Beauty Salon in Pune, Maharashtra.">
+    <meta name="keywords" content="beauty salon, skincare, haircare, makeup, memberships, Pune, beauty products">
+    <meta property="og:title" content="Aayesha's Touch Beauty Salon - Services & Products">
+    <meta property="og:description" content="Explore a range of beauty services, products, and membership plans at Aayesha's Touch Beauty Salon in Pune.">
+    <meta property="og:image" content="images/AayeshasTouch_Logo.png">
+    <meta property="og:type" content="website">
+    <title>Aayesha's Touch - Services & Products</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff69b4; /* Pink */
+            --secondary-color: #4a235a; /* Deep purple */
+            --light-color: #fff0f5; /* Light pink */
+            --dark-color: #212529; /* Dark gray */
+            --text-color: #333;
+            --white: #ffffff;
+            --black: #000000;
+            --accent-gold: #d4af37; /* Refined gold */
+            --gradient-bg: linear-gradient(180deg, var(--light-color), #f8e1f4);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            min-height: 100vh;
+            background: var(--gradient-bg);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--black);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: background 0.3s, padding 0.3s;
+        }
+
+        header.scrolled {
+            background-color: rgba(0, 0, 0, 0.95);
+            padding: 10px 0;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo img {
+            height: 80px;
+            transition: var(--transition);
+        }
+
+        .logo img:hover {
+            filter: drop-shadow(0 0 10px var(--accent-gold));
+        }
+
+        header.scrolled .logo img {
+            height: 60px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-weight: 500;
+            padding: 8px 15px;
+            transition: var(--transition);
+            position: relative;
+            font-size: 1rem;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-gold);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .hamburger.active {
+            transform: rotate(90deg);
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 120px 0 60px;
+        }
+
+        .gallery-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            text-align: center;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .gallery-section h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: var(--accent-gold);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .gallery-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .gallery-left {
+            flex: 2;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            padding: 0 10px;
+        }
+
+        .gallery-right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0 10px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            background: #eee;
+            opacity: 0;
+            animation: fadeIn 0.6s ease forwards;
+            animation-delay: calc(0.1s * var(--index));
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .gallery-item img {
+            width: 200%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+            background: #eee;
+        }
+
+        .gallery-item.large {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .gallery-item.large img {
+            height: 720px;
+            object-fit: contain;
+            border: 3px solid var(--accent-gold);
+            border-radius: 15px;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.75);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(100%);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .gallery-item:hover .overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-item .overlay h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: var(--accent-gold);
+        }
+
+        .gallery-item .overlay p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-item img:not([src]) {
+            background: #f0f0f0;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 0.8; }
+            100% { opacity: 0.6; }
+        }
+
+        /* Footer Styles */
+        footer {
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-logo img {
+            height: 150px;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .footer-logo img:hover {
+            transform: scale(1.1);
+        }
+
+        .footer-logo p {
+            opacity: 0.85;
+        }
+
+        .footer-links h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--accent-gold);
+        }
+
+        .footer-links ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links ul li a {
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-links ul li a:hover {
+            opacity: 1;
+            color: var(--accent-gold);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.8;
+            margin-top: 40px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: var(--black);
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .footer-logo img {
+                height: 120px;
+            }
+
+            .gallery-section h2 {
+                font-size: 2rem;
+            }
+
+            .gallery-container {
+                flex-direction: column;
+            }
+
+            .gallery-left {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .gallery-item img {
+                height: 250px;
+            }
+
+            .gallery-item.large {
+                max-width: 100%;
+            }
+
+            .gallery-item.large img {
+                height: 500px;
+                object-fit: contain;
+            }
+
+            .gallery-item .overlay {
+                padding: 15px;
+            }
+
+            .gallery-item .overlay h3 {
+                font-size: 1.2rem;
+            }
+
+            .gallery-item .overlay p {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .gallery-container {
+                flex-direction: column;
+            }
+
+            .gallery-left {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .gallery-item img {
+                height: 260px;
+            }
+
+            .gallery-item.large {
+                max-width: 100%;
+            }
+
+            .gallery-item.large img {
+                height: 600px;
+                object-fit: contain;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="AayeshasTouch_2.png" alt="Aayesha's Touch Beauty Salon Logo" loading="lazy">
+            </div>
+            <nav>
+                <button class="hamburger" aria-label="Toggle Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links">
+
+  <a href="index.html"  nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="membership.html" class="nav-link">Memberships</a>
+        <a href="gallery.html"  class="active class="nav-link">Gallery</a>
+        <a href="carrar.html"  class="nav-link">Careers</a>
+        <a href="contact .html" class="nav-link">Contact Us</a>
+                </ul>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="gallery-section" id="gallery">
+            <div class="container">
+                <h2>Our Gallery</h2>
+                <div class="gallery-container">
+                    <div class="gallery-left">
+                        <div class="gallery-item" style="--index: 1;">
+                            <img src="Bridal Glam.jpg" alt="Makeup Look 1" loading="lazy">
+                            <div class="overlay">
+                                <h3>Bridal Glam</h3>
+                                <p>Flawless makeup for your special day</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" style="--index: 2;">
+                            <img src="Ev.jpg" alt="Makeup Look 2" loading="lazy">
+                            <div class="overlay">
+                                <h3>Evening Elegance</h3>
+                                <p>Bold and sophisticated look</p>
+                            </div>
+                        </div>
+                         <div class="gallery-item" style="--index: 3;">
+                            <img src="cs.jpg" alt="Makeup Look 3" loading="lazy">
+                            <div class="overlay">
+                                <h3>Natural Glow</h3>
+                                <p>Subtle, everyday beauty</p>
+                            </div> 
+                        </div>
+                        <div class="gallery-item" style="--index: 4;">
+                            <img src="Party Vibes.jpg" alt="Makeup Look 4" loading="lazy">
+                            <div class="overlay">
+                                <h3>Party Vibes</h3>
+                                <p>Vibrant and fun makeup</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" style="--index: 5;">
+                            <img src="2.jpg" alt="Makeup Look 5" loading="lazy">
+                            <div class="overlay">
+                                <h3>Classic Red</h3>
+                                <p>Timeless beauty with bold lips</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" style="--index: 6;">
+                            <img src="h22.jpg" alt="Hairstyle 1" loading="lazy">
+                            <div class="overlay">
+                                <h3>Elegant Updo</h3>
+                                <p>Perfect for formal events</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" style="--index: 7;">
+                            <img src="h1.jpg" alt="Hairstyle 2" loading="lazy">
+                            <div class="overlay">
+                                <h3>Beach Waves</h3>
+                                <p>Relaxed and effortless style</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" style="--index: 8;">
+                            <img src="h33.jpg" alt="Hairstyle 3" loading="lazy">
+                            <div class="overlay">
+                                <h3>Sleek Ponytail</h3>
+                                <p>Chic and polished look</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" style="--index: 9;">
+                            <img src="h44.jpg" alt="Hairstyle 4" loading="lazy">
+                            <div class="overlay">
+                                <h3>Braided Beauty</h3>
+                                <p>Intricate and stylish braids</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" style="--index: 10;">
+                            <img src="h55.jpg" alt="Hairstyle 5" loading="lazy">
+                            <div class="overlay">
+                                <h3>Voluminous Curls</h3>
+                                <p>Bouncy and glamorous curls</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-right">
+                        <div class="gallery-item large" style="--index: 11;">
+                            <img src="Gemini_Generated_Image_p3p8bap3p8bap3p8.png" alt="Signature Look" loading="lazy">
+                            <div class="overlay">
+                                <h3>Signature Look</h3>
+                                <p>Our exclusive beauty transformation</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="AayeshasTouch_2.png" alt="Aayesha's Touch Beauty Salon Logo" loading="lazy">
+                    <p>Empowering your beauty with care and expertise.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#basic-care">Basic Care</a></li>
+                        <li><a href="#face-lab">Face Lab</a></li>
+                        <li><a href="#hair-ritual">Hair Ritual</a></li>
+                        <li><a href="#memberships">Memberships</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Pune, Maharashtra</li>
+                        <li><i class="fas fa-phone"></i> +91 9975136941</li>
+                        <li><i class="fas fa-envelope"></i> aayeshastouch@gmail.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sun: 10AM-8PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Aayesha's Touch. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const icon = document.querySelector('.hamburger i');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Smooth Scroll for Navigation
+        document.querySelectorAll('[data-scroll]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+                    this.classList.add('active');
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        hamburger.classList.remove('active');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+            });
+        });
+
+        // Header Scroll Effect
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Structured Data for SEO
+        const structuredData = {
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": "Aayesha's Touch Beauty Salon",
+            "description": "Premium beauty services and products in Pune, Maharashtra.",
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Pune",
+                "addressRegion": "Maharashtra",
+                "addressCountry": "India"
+            },
+            "url": "https://aayeshastouch.com",
+            "image": "images/AayeshasTouch_Logo.png",
+            "telephone": "+91-9975136941",
+            "openingHours": "Mo-Su 10:00-20:00",
+            "priceRange": "₹₹"
+        };
+
+        const script = document.createElement('script');
+        script.type = 'application/ld+json';
+        script.text = JSON.stringify(structuredData);
+        document.head.appendChild(script);
+
+        // Preload Critical Resources
+        const criticalResources = [
+            'images/AayeshasTouch_Logo.png',
+            'images/Bridal Glam.jpg',
+            'images/Ev.jpg',
+            'images/4.jpg',
+            'images/Party Vibes.jpg',
+            'images/2.jpg',
+            'images/h22.jpg',
+            'images/h1.jpg',
+            'images/h33.jpg',
+            'images/h44.jpg',
+            'images/h55.jpg',
+            'images/Galarylast.png'
+        ];
+
+        criticalResources.forEach(src => {
+            const link = document.createElement('link');
+            link.rel = 'preload';
+            link.as = 'image';
+            link.href = src;
+            document.head.appendChild(link);
+        });
+
+        // Lazy Load Observer for Images
+        const images = document.querySelectorAll('img[loading="lazy"]');
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.style.opacity = '1';
+                    observer.unobserve(img);
+                }
+            });
+        }, { rootMargin: '0px 0px 100px 0px' });
+
+        images.forEach(img => {
+            img.style.opacity = '0';
+            img.style.transition = 'opacity 0.5s ease';
+            observer.observe(img);
+        });
+    </script>
+</body>
+</html>

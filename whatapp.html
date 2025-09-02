@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Floating Icon</title>
+    <style>
+        .whatsapp-icon {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 1000;
+        }
+        .whatsapp-icon img {
+            width: 60px;
+            height: 60px;
+            transition: transform 0.3s ease;
+        }
+        .whatsapp-icon img:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <a href="https://wa.me/917447246605" target="_blank" class="whatsapp-icon">
+        <img src="https://cdn2.iconfinder.com/data/icons/social-messaging-ui-color-shapes-2-free/128/social-whatsapp-circle-512.png" alt="WhatsApp Chat">
+    </a>
+</body>
+</html>

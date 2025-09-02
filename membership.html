@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover premium beauty services, luxury products, and exclusive membership plans at Aayesha's Touch Beauty Salon in Pune, Maharashtra.">
+    <meta name="keywords" content="beauty salon, skincare, haircare, makeup, memberships, Pune, beauty products">
+    <meta property="og:title" content="Aayesha's Touch Beauty Salon - Services & Products">
+    <meta property="og:description" content="Explore a range of beauty services, products, and membership plans at Aayesha's Touch Beauty Salon in Pune.">
+    <meta property="og:image" content="/images/AayeshasTouch_Logo.png">
+    <meta property="og:type" content="website">
+    <title>Aayesha's Touch - Premium Memberships</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff69b4;
+            --secondary-color: #4a235a;
+            --accent-color: #ffd700;
+            --light-color: #fff0f5;
+            --dark-color: #212529;
+            --text-color: #333;
+            --white: #ffffff;
+            --black: #000000;
+            --silver: #c0c0c0;
+            --platinum: #e5e4e2;
+            --gradient-primary: linear-gradient(135deg, #ff69b4, #ff1493);
+            --gradient-secondary: linear-gradient(135deg, #4a235a, #6a4c93);
+            --gradient-gold: linear-gradient(135deg, #ffd700, #ffb347);
+            --shadow-light: 0 5px 15px rgba(0,0,0,0.08);
+            --shadow-medium: 0 10px 30px rgba(0,0,0,0.15);
+            --shadow-heavy: 0 20px 60px rgba(0,0,0,0.25);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(255, 240, 245, 0.95), rgba(74, 35, 90, 0.05)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="beauty-pattern" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,105,180,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23beauty-pattern)"/></svg>') repeat;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-10px) rotate(1deg); }
+            66% { transform: translateY(5px) rotate(-1deg); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(40px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 105, 180, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(255, 105, 180, 0.6), 0 0 60px rgba(255, 105, 180, 0.3); }
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--black);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: background 0.3s;
+        }
+
+        header.scrolled {
+            background-color: rgba(0, 0, 0, 0.95);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .logo img {
+            height: 80px;
+            transition: var(--transition);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-weight: 500;
+            padding: 8px 15px;
+            transition: var(--transition);
+            position: relative;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .hamburger.active {
+            transform: rotate(90deg);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            margin-top: 110px;
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(255,105,180,0.1), rgba(74,35,90,0.1));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M20,50 Q50,20 80,50 Q50,80 20,50" fill="none" stroke="rgba(255,105,180,0.1)" stroke-width="2"/></svg>') repeat;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 60px 0;
+            background: var(--white);
+            margin-bottom: 40px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 30px 20px;
+            border-radius: var(--border-radius);
+            background: linear-gradient(135deg, rgba(255,105,180,0.05), rgba(255,215,0,0.05));
+            transition: var(--transition);
+            animation: fadeInUp 1s ease both;
+        }
+
+        .stat-item:nth-child(2) { animation-delay: 0.2s; }
+        .stat-item:nth-child(3) { animation-delay: 0.4s; }
+        .stat-item:nth-child(4) { animation-delay: 0.6s; }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .stat-item i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        /* Membership Section */
+        .membership-section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .membership-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+            font-weight: 700;
+            text-align: center;
+            animation: fadeInUp 1s ease both;
+        }
+
+        .membership-section .sub-heading {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 60px;
+            text-align: center;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .membership-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            justify-content: center;
+            align-items: stretch;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+            padding: 40px 35px;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease both;
+        }
+
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.4s; }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-primary);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: var(--shadow-heavy);
+            border-color: rgba(255,105,180,0.3);
+        }
+        
+        .card.silver::before { background: linear-gradient(135deg, var(--silver), #b8b8b8); }
+        .card.gold::before { background: var(--gradient-gold); }
+        .card.platinum::before { background: linear-gradient(135deg, var(--platinum), #d3d3d3); }
+
+        .card.popular {
+            transform: scale(1.05);
+            border-color: var(--accent-color);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .card.popular::after {
+            content: 'Most Popular';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--gradient-gold);
+            color: var(--white);
+            padding: 8px 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transform: rotate(45deg);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .card-icon {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .card-icon i {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .card.silver .card-icon i { color: var(--silver); }
+        .card.gold .card-icon i { color: var(--accent-color); }
+        .card.platinum .card-icon i { color: var(--secondary-color); }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .card.silver h3 { color: var(--silver); }
+        .card.gold h3 { color: var(--accent-color); }
+        .card.platinum h3 { color: var(--secondary-color); }
+
+        .card-header .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .card-header .price span {
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: #666;
+        }
+
+        .card-description {
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: rgba(255,105,180,0.05);
+            border-radius: 10px;
+        }
+
+        .card-body {
+            flex-grow: 1;
+            margin-bottom: 30px;
+        }
+
+        .card-body ul {
+            list-style: none;
+        }
+
+        .card-body ul li {
+            margin-bottom: 18px;
+            display: flex;
+            align-items: flex-start;
+            color: var(--text-color);
+            padding: 10px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .card-body ul li:hover {
+            background: rgba(255,105,180,0.08);
+            transform: translateX(5px);
+        }
+
+        .card-body ul li i {
+            color: var(--primary-color);
+            margin-right: 15px;
+            font-size: 1.2rem;
+            margin-top: 3px;
+            min-width: 20px;
+        }
+        
+        .card.gold .card-body ul li i { color: var(--accent-color); }
+        .card.platinum .card-body ul li i { color: var(--secondary-color); }
+
+        .cta-button {
+            display: block;
+            text-align: center;
+            padding: 15px 35px;
+            background: var(--gradient-primary);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(135deg, #ff85c1, #ff69b4);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 105, 180, 0.6);
+        }
+
+        .card.silver .cta-button {
+            background: linear-gradient(135deg, var(--silver), #a8a8a8);
+            box-shadow: 0 8px 25px rgba(192, 192, 192, 0.4);
+        }
+
+        .card.gold .cta-button {
+            background: var(--gradient-gold);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+        }
+
+        .card.platinum .cta-button {
+            background: var(--gradient-secondary);
+            box-shadow: 0 8px 25px rgba(74, 35, 90, 0.4);
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            padding: 80px 0;
+            background: var(--white);
+            margin-top: 40px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+            background: linear-gradient(135deg, rgba(255,105,180,0.05), rgba(255,215,0,0.05));
+            transition: var(--transition);
+            animation: fadeInUp 1s ease both;
+        }
+
+        .benefit-item:nth-child(2) { animation-delay: 0.2s; }
+        .benefit-item:nth-child(3) { animation-delay: 0.4s; }
+
+        .benefit-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .benefit-item i {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .benefit-item h3 {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .benefit-item p {
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-logo img {
+            height: 150px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-logo img:hover {
+            transform: scale(1.1);
+        }
+
+        .footer-logo p {
+            opacity: 0.85;
+        }
+
+        .footer-links h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .footer-links ul li {
+            margin-bottom: 12px;
+            list-style: none;
+        }
+
+        .footer-links ul li a {
+            opacity: 0.8;
+            transition: var(--transition);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .footer-links ul li a:hover {
+            opacity: 1;
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.8;
+            margin-top: 40px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: var(--black);
+                padding: 20px;
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links a {
+                padding: 10px 0;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+
+            .membership-cards {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .card.popular {
+                transform: none;
+            }
+
+            .footer-logo img {
+                height: 100px;
+            }
+
+            .logo img {
+                height: 60px;
+            }
+            
+            .membership-section {
+                padding: 60px 0;
+            }
+            
+            .membership-section h2 {
+                font-size: 2.2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .card {
+                padding: 30px 25px;
+            }
+
+            .card-header .price {
+                font-size: 2.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-item h3 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="AayeshasTouch_2.png" alt="Aayesha's Touch Beauty Salon Logo" loading="lazy">
+            </div>
+            <nav>
+                <button class="hamburger" aria-label="Toggle Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links">
+                    <a href="index.html"  nav-link">Home</a>
+
+        <a href="about.html" class="nav-link">About</a>
+        <a href="services.html"   class="nav-link">Services</a>
+        <a href="products.html"    class="nav-link">Products</a>
+        <a href="membership.html"  class="active class="nav-link">Memberships</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="carrar.html" class="nav-link">Careers</a>
+        <a href="contact .html" class="nav-link">Contact </a>
+
+
+                   
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Premium Beauty Memberships</h1>
+                <p>Unlock exclusive benefits and save more on your beauty journey with our specially curated membership plans</p>
+            </div>
+        </div>
+    </section>
+
+ 
+    <main>
+        <section id="memberships" class="membership-section">
+            <div class="container">
+                <h2>Choose Your Glow Plan ✨</h2>
+                <p class="sub-heading">Find the perfect plan to pamper yourself all year long with exclusive benefits and savings!</p>
+                
+                <div class="membership-cards">
+                    <div class="card silver">
+                        <div class="card-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <div class="card-header">
+                            <h3>Silver Glow</h3>
+                            <div class="price">₹1,999<span>/year</span></div>
+                        </div>
+                        <div class="card-description">
+                            Perfect for occasional pampering with essential benefits
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                <li><i class="fas fa-percentage"></i> 10% off on all services</li>
+                                <li><i class="fas fa-magic"></i> Free eyebrow threading (once a month)</li>
+                                <li><i class="fas fa-calendar-check"></i> Priority booking facility</li>
+                                <li><i class="fas fa-home"></i> Home service available (no extra charges)</li>
+                                <li><i class="fas fa-birthday-cake"></i> Birthday month special discount</li>
+                                <li><i class="fas fa-clock"></i> Extended appointment timings</li>
+                            </ul>
+                        </div>
+                        <a href="contact .html" class="cta-button">Choose Silver Plan</a>
+                    </div>
+                    
+                    <div class="card gold popular">
+                        <div class="card-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="card-header">
+                            <h3>Golden Shine</h3>
+                            <div class="price">₹2,999<span>/year</span></div>
+                        </div>
+                        <div class="card-description">
+                            Ideal for regular beauty enthusiasts seeking comprehensive care
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                <li><i class="fas fa-percentage"></i> 15% off on all services & products</li>
+                                <li><i class="fas fa-spa"></i> One complimentary facial every quarter</li>
+                                <li><i class="fas fa-magic"></i> Free eyebrow threading & cleanup (monthly)</li>
+                                <li><i class="fas fa-gift"></i> Birthday pampering voucher worth ₹500</li>
+                                <li><i class="fas fa-home"></i> Home service available (no extra charges)</li>
+                                <li><i class="fas fa-calendar-alt"></i> Flexible rescheduling options</li>
+                                <li><i class="fas fa-bell"></i> Early access to new services & offers</li>
+                            </ul>
+                        </div>
+                        <a href="contact .html" class="cta-button">Choose Gold Plan</a>
+                    </div>
+                    
+                    <div class="card platinum">
+                        <div class="card-icon">
+                            <i class="fas fa-diamond"></i>
+                        </div>
+                        <div class="card-header">
+                            <h3>Platinum Elegance</h3>
+                            <div class="price">₹4,999<span>/year</span></div>
+                        </div>
+                        <div class="card-description">
+                            Ultimate luxury package for complete beauty transformation
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                <li><i class="fas fa-percentage"></i> 20% off on all services & products</li>
+                                <li><i class="fas fa-spa"></i> One premium facial every quarter</li>
+                                <li><i class="fas fa-magic"></i> Free monthly eyebrow threading & cleanup</li>
+                                <li><i class="fas fa-gift"></i> Birthday & Anniversary surprise gift hampers</li>
+                                <li><i class="fas fa-graduation-cap"></i> Exclusive invites to beauty workshops & events</li>
+                                <li><i class="fas fa-home"></i> Priority home service (no extra charges)</li>
+                                <li><i class="fas fa-user-tie"></i> Personal beauty consultant assigned</li>
+                                <li><i class="fas fa-phone"></i> 24/7 beauty helpline support</li>
+                            </ul>
+                        </div>
+                        <a href="contact .html" class="cta-button">Choose Platinum Plan</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section class="benefits-section">
+            <div class="container">
+                <h2 style="text-align: center; margin-bottom: 60px; font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--secondary-color);">Why Choose Our Memberships?</h2>
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <i class="fas fa-piggy-bank"></i>
+                        <h3>Significant Savings</h3>
+                        <p>Save up to 20% on all services and products with our premium membership plans. The more you pamper yourself, the more you save!</p>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-star"></i>
+                        <h3>Exclusive Benefits</h3>
+                        <p>Enjoy special perks like free services, birthday vouchers, early access to new treatments, and priority bookings.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-heart"></i>
+                        <h3>Personalized Care</h3>
+                        <p>Get personalized beauty recommendations, dedicated support, and treatments tailored specifically to your skin and beauty needs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+ 
+
+        
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="AayeshasTouch_2.png" alt="Aayesha's Touch Beauty Salon Logo" loading="lazy">
+                    <p>Empowering your beauty with care and expertise.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="memberships.html">Memberships</a></li>
+                        <li><a href="contact .html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#basic-care">Basic Care</a></li>
+                        <li><a href="#face-lab">Face Lab</a></li>
+                        <li><a href="#hair-ritual">Hair Ritual</a></li>
+                        <li><a href="#memberships">Memberships</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Pune, Maharashtra</li>
+                        <li><i class="fas fa-phone"></i> +91 9975136941</li>
+                        <li><i class="fas fa-envelope"></i>aayeshastouch@gmail.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sun: 10AM-8PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Aayesha's Touch. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu
+        document.querySelector('.hamburger').addEventListener('click', () => {
+            const navLinks = document.querySelector('.nav-links');
+            const hamburger = document.querySelector('.hamburger');
+            const icon = document.querySelector('.hamburger i');
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Smooth Scroll for Navigation
+        document.querySelectorAll('[data-scroll]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const targetPosition = targetElement.offsetTop - headerHeight - 20;
+                    
+                    window.scrollTo({ 
+                        top: targetPosition, 
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu after clicking
+                    const navLinks = document.querySelector('.nav-links');
+                    const hamburger = document.querySelector('.hamburger');
+                    const icon = document.querySelector('.hamburger i');
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        hamburger.classList.remove('active');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // FAQ Toggle Function
+        function toggleFAQ(num) {
+            const faq = document.getElementById('faq' + num);
+            const icon = faq.previousElementSibling.querySelector('i');
+            
+            if (faq.style.display === 'none' || faq.style.display === '') {
+                // Close all other FAQs
+                document.querySelectorAll('[id^="faq"]').forEach(otherFaq => {
+                    if (otherFaq !== faq) {
+                        otherFaq.style.display = 'none';
+                        otherFaq.previousElementSibling.querySelector('i').style.transform = 'rotate(0deg)';
+                        otherFaq.previousElementSibling.querySelector('i').classList.remove('fa-minus');
+                        otherFaq.previousElementSibling.querySelector('i').classList.add('fa-plus');
+                    }
+                });
+                
+                faq.style.display = 'block';
+                icon.style.transform = 'rotate(45deg)';
+                icon.classList.remove('fa-plus');
+                icon.classList.add('fa-minus');
+            } else {
+                faq.style.display = 'none';
+                icon.style.transform = 'rotate(0deg)';
+                icon.classList.remove('fa-minus');
+                icon.classList.add('fa-plus');
+            }
+        }
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.card, .stat-item, .benefit-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Add hover effects to cards
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-15px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+                if (card.classList.contains('popular')) {
+                    card.style.transform = 'scale(1.05)';
+                }
+            });
+        });
+
+        // Testimonial hover effects
+        document.querySelectorAll('[style*="background: var(--white); padding: 40px 30px"]').forEach(testimonial => {
+            testimonial.addEventListener('mouseenter', () => {
+                testimonial.style.transform = 'translateY(-10px)';
+                testimonial.style.boxShadow = 'var(--shadow-medium)';
+            });
+            
+            testimonial.addEventListener('mouseleave', () => {
+                testimonial.style.transform = 'translateY(0)';
+                testimonial.style.boxShadow = 'var(--shadow-light)';
+            });
+        });
+    </script>
+</body>
+</html>

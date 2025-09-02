@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Get in touch with Aayesha's Touch Beauty Salon in Pune for premium beauty services, bookings, and inquiries.">
+    <meta name="keywords" content="beauty salon, skincare, haircare, makeup, memberships, Pune, beauty products, contact">
+    <meta property="og:title" content="Aayesha's Touch Beauty Salon - Contact Us">
+    <meta property="og:description" content="Connect with Aayesha's Touch Beauty Salon in Pune to book appointments or inquire about our premium services.">
+    <meta property="og:image" content="images/AayeshasTouch_Logo.png">
+    <meta property="og:type" content="website">
+    <title>Aayesha's Touch - Contact Us</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff69b4; /* Pink */
+            --secondary-color: #4a235a; /* Deep purple */
+            --light-color: #fff0f5; /* Light pink */
+            --dark-color: #212529; /* Dark gray */
+            --text-color: #333;
+            --white: #ffffff;
+            --black: #000000;
+            --accent-gold: #d4af37; /* Refined gold */
+            --gradient-bg: linear-gradient(180deg, var(--light-color), #f8e1f4);
+            --form-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 240, 245, 0.6));
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            min-height: 100vh;
+            background: var(--gradient-bg);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--black);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: background 0.3s, padding 0.3s;
+        }
+
+        header.scrolled {
+            background-color: rgba(0, 0, 0, 0.95);
+            padding: 10px 0;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo img {
+            height: 80px;
+            transition: var(--transition);
+        }
+
+        .logo img:hover {
+            filter: drop-shadow(0 0 10px var(--accent-gold));
+        }
+
+        header.scrolled .logo img {
+            height: 60px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-weight: 500;
+            padding: 8px 15px;
+            transition: var(--transition);
+            position: relative;
+            font-size: 1rem;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-gold);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .hamburger.active {
+            transform: rotate(90deg);
+        }
+
+        /* Contact Section Styles */
+        main {
+            padding-top: 120px;
+            min-height: calc(100vh - 200px);
+        }
+
+        .contact-section {
+            padding: 80px 20px;
+            margin: 40px auto;
+            max-width: 1400px;
+            background: rgba(255, 240, 245, 0.8);
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .contact-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .contact-section h2::after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 4px;
+            background: var(--accent-gold);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        .contact-section p.intro-text {
+            font-size: 1.4rem;
+            color: var(--text-color);
+            max-width: 900px;
+            margin: 0 auto 50px;
+            text-align: center;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr; /* Adjusted to give more space to image */
+            gap: 70px;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .contact-box {
+            background: var(--form-gradient);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            border: 2px solid var(--primary-color);
+            position: relative;
+        }
+
+        .contact-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contact-form .form-group {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 15px;
+            border: 1px solid rgba(74, 35, 90, 0.2);
+            border-radius: 12px;
+            font-family: 'Lora', serif;
+            font-size: 1.1rem;
+            color: var(--text-color);
+            background: rgba(255, 255, 255, 0.8);
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .contact-form input:focus + label,
+        .contact-form input:not(:placeholder-shown) + label,
+        .contact-form textarea:focus + label,
+        .contact-form textarea:not(:placeholder-shown) + label {
+            transform: translateY(-25px);
+            font-size: 0.9rem;
+            color: var(--accent-gold);
+        }
+
+        .contact-form label {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 1.1rem;
+            color: rgba(74, 35, 90, 0.7);
+            pointer-events: none;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.8);
+            padding: 0 5px;
+            border-radius: 3px;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .contact-form .submit-btn {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 18px 40px;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            align-self: center;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+        }
+
+        .contact-form .submit-btn:hover {
+            background: var(--accent-gold);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .contact-image {
+            max-width: 750px; /* Increased width for prominence */
+            height: 600px; /* Increased height for prominence */
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(255, 240, 245, 0.3), rgba(255, 255, 255, 0.3));
+            border-radius: 35px;
+            padding: 15px;
+        }
+
+        .contact-image h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--accent-gold);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            position: absolute;
+            top: 20px;
+            text-align: center;
+            padding: 10px 20px;
+            background: rgba(74, 35, 90, 0.7); /* Semi-transparent deep purple */
+            border-radius: 15px;
+            z-index: 1;
+            transition: var(--transition);
+        }
+
+        .contact-image h3::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: var(--primary-color);
+            margin: 8px auto 0;
+            border-radius: 1px;
+        }
+
+        .contact-image h3:hover {
+            transform: translateY(-3px);
+            background: rgba(74, 35, 90, 0.9);
+        }
+
+        .contact-image::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: -12px;
+            right: -12px;
+            bottom: -12px;
+            border: 2px solid var(--primary-color);
+            border-radius: 35px;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .contact-image img {
+            width: 100%;
+            height: calc(100% - 60px); /* Adjusted to account for headline */
+            object-fit: contain; /* Ensure full image is visible */
+            object-position: center;
+            border-radius: 30px;
+            border: 5px solid var(--accent-gold);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            margin-top: 60px; /* Space for headline */
+        }
+
+        .contact-image img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer Styles */
+        footer {
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-logo img {
+            height: 150px;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .footer-logo img:hover {
+            transform: scale(1.1);
+        }
+
+        .footer-logo p {
+            opacity: 0.85;
+        }
+
+        .footer-links h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--accent-gold);
+        }
+
+        .footer-links ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links ul li a {
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-links ul li a:hover {
+            opacity: 1;
+            color: var(--accent-gold);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.8;
+            margin-top: 40px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 0;
+            }
+
+            .contact-image {
+                order: -1;
+                max-width: 100%;
+                height: 500px; /* Adjusted height for tablets */
+            }
+
+            .contact-image h3 {
+                font-size: 1.8rem;
+                top: 15px;
+                padding: 8px 15px;
+            }
+
+            .contact-image h3::after {
+                width: 50px;
+            }
+
+            .contact-image::before {
+                top: -10px;
+                left: -10px;
+                right: -10px;
+                bottom: -10px;
+            }
+
+            .contact-image img {
+                height: calc(100% - 50px); /* Adjusted for smaller headline */
+                margin-top: 50px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: var(--black);
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .footer-logo img {
+                height: 120px;
+            }
+
+            .contact-section {
+                padding: 50px 15px;
+                margin: 20px 10px;
+            }
+
+            .contact-section h2 {
+                font-size: 2.4rem;
+            }
+
+            .contact-section h2::after {
+                width: 80px;
+            }
+
+            .contact-section p.intro-text {
+                font-size: 1.1rem;
+            }
+
+            .contact-box {
+                padding: 30px;
+            }
+
+            .contact-box h2 {
+                font-size: 1.6rem;
+            }
+
+            .contact-form {
+                gap: 20px;
+            }
+
+            .contact-form label {
+                font-size: 1rem;
+            }
+
+            .contact-form input,
+            .contact-form textarea {
+                font-size: 1rem;
+                padding: 12px;
+            }
+
+            .contact-form .submit-btn {
+                font-size: 1.2rem;
+                padding: 12px 30px;
+            }
+
+            .contact-image {
+                max-width: 100%;
+                height: 350px; /* Adjusted height for mobile */
+                padding: 10px;
+            }
+
+            .contact-image h3 {
+                font-size: 1.5rem;
+                top: 10px;
+                padding: 6px 12px;
+            }
+
+            .contact-image h3::after {
+                width: 40px;
+            }
+
+            .contact-image::before {
+                top: -8px;
+                left: -8px;
+                right: -8px;
+                bottom: -8px;
+            }
+
+            .contact-image img {
+                height: calc(100% - 40px); /* Adjusted for smaller headline */
+                margin-top: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="AayeshasTouch_2.png" alt="Aayesha's Touch Beauty Salon Logo" loading="lazy">
+            </div>
+            <nav>
+                <button class="hamburger" aria-label="Toggle Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links">
+                      <a href="index.html"  nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="membership.html" class="nav-link">Memberships</a>
+        <a href="gallery.html"    class="nav-link">Gallery</a>
+        <a href="carrar.html"  class="nav-link">Careers</a>
+        <a href="contact .html" class="active class="nav-link">Contact Us</a>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="contact-section" id="contact">
+            <h2>Get in Touch</h2>
+            <p class="intro-text">Connect with us to book your next appointment, explore our premium beauty services, or share your thoughts!</p>
+            <div class="contact-content">
+                <div class="contact-box">
+                    <h2>Send us a message</h2>
+                    <form id="contactForm" class="contact-form" action="https://formspree.io/f/mnnzkzjb" method="POST">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" placeholder=" " required/>
+                            <label for="name">Your Name</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="_replyto" placeholder=" " required/>
+                            <label for="email">Your Email</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="phone" name="phone" placeholder=" "/>
+                            <label for="phone">Your Phone</label>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" placeholder=" " required></textarea>
+                            <label for="message">Your Message</label>
+                        </div>
+                        <!-- Optional: Subject + Send to -->
+                        <input type="hidden" name="_subject" value="New inquiry from AayeshasTouch "/>
+                        <input type="hidden" name="_to" value="yogeshshinde73802@gmail.com"/>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-image">
+                    <h3>Special Offer</h3>
+                    <img src="contact.jpg.png" alt="Elegant interior of Aayesha's Touch Beauty Salon">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="AayeshasTouch_2.png" alt="Aayesha's Touch Beauty Salon Logo" loading="lazy">
+                    <p>Empowering your beauty with care and expertise.</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact .html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#basic-care">Basic Care</a></li>
+                        <li><a href="#face-lab">Face Lab</a></li>
+                        <li><a href="#hair-ritual">Hair Ritual</a></li>
+                        <li><a href="#memberships">Memberships</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Pune, Maharashtra</li>
+                        <li><i class="fas fa-phone"></i> +91 9975136941</li>
+                        <li><i class="fas fa-envelope"></i>aayeshastouch@gmail.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sun: 10AM-8PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Aayesha's Touch. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu
+        document.querySelector('.hamburger').addEventListener('click', () => {
+            const navLinks = document.querySelector('.nav-links');
+            const hamburger = document.querySelector('.hamburger');
+            const icon = document.querySelector('.hamburger i');
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Smooth Scroll for Navigation
+        document.querySelectorAll('[data-scroll]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Update active link
+                    document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+                    this.classList.add('active');
+                    // Close mobile menu
+                    const navLinks = document.querySelector('.nav-links');
+                    const hamburger = document.querySelector('.hamburger');
+                    const icon = document.querySelector('.hamburger i');
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        hamburger.classList.remove('active');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+            });
+        });
+
+        // Structured Data for SEO
+        const structuredData = {
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": "Aayesha's Touch Beauty Salon",
+            "description": "Premium beauty services and products in Pune, Maharashtra.",
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Pune",
+                "addressRegion": "Maharashtra",
+                "addressCountry": "India"
+            },
+            "url": "https://aayeshastouch.com",
+            "image": "images/AayeshasTouch_Logo.png",
+            "telephone": "+91-XXXXX-XXXXX",
+            "openingHours": "Mo-Su 10:00-20:00",
+            "priceRange": "₹₹"
+        };
+
+        const script = document.createElement('script');
+        script.type = 'application/ld+json';
+        script.text = JSON.stringify(structuredData);
+        document.head.appendChild(script);
+
+        // Preload Critical Resources
+        const criticalResources = [
+            'images/AayeshasTouch_Logo.png',
+            'images/contact-image.jpg'
+        ];
+
+        criticalResources.forEach(src => {
+            const link = document.createElement('link');
+            link.rel = 'preload';
+            link.as = 'image';
+            link.href = src;
+            document.head.appendChild(link);
+        });
+    </script>
+</body>
+</html>
